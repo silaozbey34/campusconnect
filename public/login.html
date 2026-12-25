@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Giriş - CampusConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">CampusConnect</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="about.html">Hakkımızda</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="card" style="max-width: 400px; margin: 50px auto;">
+            <h2 style="text-align: center; margin-bottom: 20px;">Admin Girişi</h2>
+            <div id="alert-box" class="alert"></div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Şifre</label>
+                    <input type="password" id="password" required placeholder="Şifrenizi girin">
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Giriş Yap</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+
+            try {
+                const { token } = await fetchAPI('/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ password })
+                });
+                sessionStorage.setItem('adminToken', token);
+                window.location.href = 'admin.html';
+            } catch (error) {
+                showAlert('Giriş başarısız: ' + error.message, 'error');
+            }
+        });
+    </script>
+</body>
+
+</html>

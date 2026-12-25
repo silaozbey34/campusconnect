@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Kampüs Etkinlikleri</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">CampusConnect</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Anasayfa</a></li>
+                <li><a href="about.html">Hakkımızda</a></li>
+                <li><a href="admin.html">Admin Paneli</a></li>
+                <li><a href="#" id="logout-btn">Çıkış</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Yaklaşan Etkinlikler</h1>
+        <div id="alert-box" class="alert"></div>
+
+        <div id="events-container" class="events-grid">
+            <!-- Events will be loaded here dynamically -->
+            <p>Etkinlikler yükleniyor...</p>
+        </div>
+    </div>
+
+    <!-- Modal for Registration -->
+    <div id="register-modal" class="modal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div class="card" style="width:400px; margin: 100px auto; position:relative;">
+            <span id="close-modal"
+                style="position:absolute; right:15px; top:10px; cursor:pointer; font-size:20px;">&times;</span>
+            <h2>Etkinliğe Kayıt Ol</h2>
+            <form id="register-form">
+                <input type="hidden" id="reg-event-id">
+                <div class="form-group">
+                    <label>Ad Soyad</label>
+                    <input type="text" id="student-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Öğrenci Numarası</label>
+                    <input type="text" id="student-number" required>
+                </div>
+                <button type="submit" class="btn">Kaydı Tamamla</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" class="modal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div class="card" style="width:600px; margin: 50px auto; position:relative; max-height:90vh; overflow-y:auto;">
+            <span id="close-detail-modal"
+                style="position:absolute; right:15px; top:10px; cursor:pointer; font-size:24px;">&times;</span>
+            <img id="detail-image" src="" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+            <div style="padding: 20px;">
+                <span id="detail-category"
+                    style="background:var(--secondary-color); color:#fff; padding:5px 10px; border-radius:4px;"></span>
+                <h2 id="detail-title" style="margin: 15px 0; color:var(--primary-color);"></h2>
+                <div
+                    style="display:flex; justify-content:space-between; color:#666; margin-bottom:20px; border-bottom:1px solid #eee; padding-bottom:10px;">
+                    <p>📅 <span id="detail-date"></span></p>
+                    <p>📍 <span id="detail-location"></span></p>
+                </div>
+                <p id="detail-desc" style="white-space: pre-wrap; line-height: 1.8;"></p>
+                <button id="detail-register-btn" class="btn" style="margin-top: 20px; width: 100%;">Bu Etkinliğe Kayıt
+                    Ol</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>CampusConnect · Öğrenci projesi, resmî üniversite sitesi değildir.</p>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli - CampusConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">CampusConnect</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="about.html">Hakkımızda</a></li>
+                <li><a href="admin.html" class="active">Admin Paneli</a></li>
+                <li><a href="#" id="logout-btn">Çıkış</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1>Yönetim Paneli</h1>
+            <a href="event-form.html" class="btn">Yeni Etkinlik Ekle</a>
+        </div>
+
+        <div id="alert-box" class="alert"></div>
+
+        <div class="card">
+            <h2>Etkinlik Listesi</h2>
+            <div id="admin-events-list">
+                <p>Yükleniyor...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registrations Modal -->
+    <div id="registrations-modal" class="modal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div class="card"
+            style="width:500px; margin: 100px auto; position:relative; max-height: 80vh; overflow-y: auto;">
+            <span id="close-reg-modal"
+                style="position:absolute; right:15px; top:10px; cursor:pointer; font-size:20px;">&times;</span>
+            <h2>Katılımcı Listesi</h2>
+            <table style="width:100%; border-collapse: collapse; margin-top: 10px;">
+                <thead>
+                    <tr style="background:#f4f4f4; text-align:left;">
+                        <th style="padding:10px;">Öğrenci No</th>
+                        <th style="padding:10px;">Ad Soyad</th>
+                        <th style="padding:10px;">Kayıt Tarihi</th>
+                    </tr>
+                </thead>
+                <tbody id="registrations-tbody">
+                    <!-- Rows here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
