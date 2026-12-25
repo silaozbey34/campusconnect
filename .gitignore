@@ -1,0 +1,6 @@
+node_modules/
+.env
+
+# Uygulama çalışırken oluşur, kişisel veri içerir
+data/events.json
+data/registrations.json
